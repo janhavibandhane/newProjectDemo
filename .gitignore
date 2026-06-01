@@ -1,0 +1,21 @@
+# Node modules
+/node_modules
+
+# Vite build cache
+/node_modules/.vite
+
+# Dependency directories
+/.pnp
+.pnp.js
+
+# Build output
+/dist
+
+# local env files
+.env
+.env.*
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
