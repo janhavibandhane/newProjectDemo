@@ -16,7 +16,7 @@ export default function InstructorSection() {
       <div className="relative z-10 mx-auto max-w-[1200px] px-6">
         {/* Top Content */}
         <div className="text-center">
-          <h2 className="text-[64px] font-light tracking-[-2px] text-white">
+          <h2 className="text-[60px] font-light tracking-[-2px] text-white">
             What Makes This Course Different?
           </h2>
 
@@ -28,8 +28,8 @@ export default function InstructorSection() {
             This is not a theoretical AI course.
             <br />
             It is designed specifically for project professionals who need to
-            apply AI in real delivery environments—without writing code,
-            without technical complexity, and without vague theory.
+            apply AI in real delivery environments—without writing code, without
+            technical complexity, and without vague theory.
           </p>
         </div>
 
@@ -49,9 +49,7 @@ export default function InstructorSection() {
             "
           >
             <span className="h-2 w-2 rounded-full bg-white" />
-            <span className="text-sm text-white">
-              Instructor
-            </span>
+            <span className="text-sm text-white">Instructor</span>
           </div>
         </div>
 
@@ -77,8 +75,8 @@ export default function InstructorSection() {
                 shadow-[0_0_40px_rgba(0,85,254,0.12)]
               "
             >
-              {/* Image Placeholder */}
-              <div className="h-full w-full bg-[#D9D9D9]" />
+              <img src="/Images/img.png" alt="Project Image" className="w-full h-full object-cover" />
+
 
               {/* Name Overlay */}
               <div
@@ -94,6 +92,8 @@ export default function InstructorSection() {
                   backdrop-blur-md
                 "
               >
+                
+
                 <h4 className="text-[18px] font-medium text-white">
                   Malaya A Upadhaya
                 </h4>
@@ -108,16 +108,13 @@ export default function InstructorSection() {
           {/* Right Content */}
           <div>
             <p className="text-[20px] leading-[2] text-[#EAEAEA]">
-              <span className="text-[#D4A843]">
-                Malay Upadhyay
-              </span>{" "}
-              is a globally recognized AI transformation expert,
-              author, and instructor with the United States Artificial
-              Intelligence Institute (USAII®). He has led AI initiatives
-              across healthcare, telecom, logistics, and SaaS industries,
-              contributed to European AI policy discussions, and specializes
-              in AI automation, business transformation, and AI-driven
-              operational leadership.
+              <span className="text-[#D4A843]">Malay Upadhyay</span> is a
+              globally recognized AI transformation expert, author, and
+              instructor with the United States Artificial Intelligence
+              Institute (USAII®). He has led AI initiatives across healthcare,
+              telecom, logistics, and SaaS industries, contributed to European
+              AI policy discussions, and specializes in AI automation, business
+              transformation, and AI-driven operational leadership.
             </p>
 
             <button
@@ -126,7 +123,7 @@ export default function InstructorSection() {
                 h-[54px]
                 min-w-[160px]
                 rounded-xl
-                bg-gradient-to-r
+                bg-gradient-to-b
                 from-[#0066FF]
                 via-[#4B6BFF]
                 to-[#8B5CF6]

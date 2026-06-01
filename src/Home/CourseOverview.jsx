@@ -1,21 +1,22 @@
 export default function CourseOverview() {
   return (
-    <section className="relative overflow-hidden bg-black py-28">
+    <section className="relative overflow-hidden bg-black py-32">
       {/* Left Side Blue Glow Only */}
-      <div
-        className="absolute left-[-350px] top-1/2 -translate-y-1/2"
-        style={{
-          width: "900px",
-          height: "900px",
-          background:
-            "radial-gradient(circle, rgba(0,85,254,0.45) 0%, rgba(0,85,254,0.25) 30%, rgba(0,85,254,0.08) 55%, transparent 75%)",
-          filter: "blur(120px)",
-        }}
-      />
+ {/* Left Center Blue Glow */}
+<div
+  className="absolute left-[-350px] top-1/2 -translate-y-1/2"
+  style={{
+    width: "1000px",
+    height: "600px",
+    background:
+      "radial-gradient(circle, rgba(0,85,254,0.45) 0%, rgba(0,85,254,0.25) 30%, rgba(0,85,254,0.08) 55%, transparent 75%)",
+    filter: "blur(120px)",
+  }}
+/>
 
-      <div className="relative mx-auto max-w-[1440px] px-24">
+      <div className="relative mx-auto max-w-[1440px] px-10 md:px-24">
         {/* Heading */}
-        <h2 className="mb-20 text-center text-[52px] font-medium tracking-[-2px] text-white">
+        <h2 className="mb-20 text-center text-[60px] font-light tracking-[-2px] text-white">
           Course Overview
         </h2>
 

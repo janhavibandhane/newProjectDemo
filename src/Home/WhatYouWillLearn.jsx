@@ -12,9 +12,9 @@ export default function WhatYouWillLearn() {
   return (
     <section className="relative overflow-hidden bg-black py-28">
       {/* Background Glow */}
-      <div className="absolute right-[-150px] top-[-100px] h-[700px] w-[700px] rounded-full bg-[#0055FE]/25 blur-[180px]" />
+      <div className="absolute right-[-150px] top-1/2 -translate-y-1/2 h-[500px] w-[700px] rounded-full bg-[#0055FE]/25 blur-[180px]" />
 
-      <div className="relative mx-auto max-w-[1440px] px-24">
+      <div className="relative mx-auto max-w-[1440px] px-2 md:px-24">
         <div
           className="
             overflow-hidden
@@ -32,14 +32,14 @@ export default function WhatYouWillLearn() {
             {/* Left Image */}
             <div className="h-full">
               <img
-                src="/images/learn-section.jpg"
+                src="/Images/image.png"
                 alt="What You'll Learn"
                 className="h-full min-h-[420px] w-full object-cover"
               />
             </div>
 
             {/* Right Content */}
-            <div className="px-10 py-8 lg:px-12 lg:py-8">
+            <div className=" ml-6 px-10 py-8 lg:px-12 lg:py-8">
               <h2 className="mb-6 text-[38px] font-medium tracking-[-1px] text-white">
                 What You'll Learn:
               </h2>

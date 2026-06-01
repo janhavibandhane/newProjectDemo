@@ -72,8 +72,11 @@ export default function BenifitesOfTheCourse() {
                 hover:border-[#0057FF]/40
               "
             >
-              {/* Icon Placeholder */}
-              <div className="w-[70px] h-[70px] rounded-xl bg-[#D9D9D9]" />
+              <img
+                src={`/Images/ico1${index + 1}.png`}
+                alt={`Benefit icon ${index + 1}`}
+                className="w-[100px] h-[100px] rounded-xl object-cover"
+              />
 
               {/* Title */}
               <h3
@@ -110,7 +113,7 @@ export default function BenifitesOfTheCourse() {
               h-[52px]
               min-w-[180px]
               rounded-xl
-              bg-gradient-to-r
+              bg-gradient-to-b
               from-[#0066FF]
               via-[#4B6BFF]
               to-[#8B5CF6]

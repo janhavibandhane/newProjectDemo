@@ -1,3 +1,4 @@
+import { GoDotFill } from "react-icons/go";
 export default function CourseTakeaways() {
   const cards = [
     {
@@ -55,7 +56,7 @@ export default function CourseTakeaways() {
     <section className="relative overflow-hidden bg-black py-24">
       {/* Upper Left Blue Glow */}
       <div
-        className="absolute -left-[250px] -top-[250px]"
+        className="absolute -left-[250px] top-60"
         style={{
           width: "750px",
           height: "750px",
@@ -67,7 +68,7 @@ export default function CourseTakeaways() {
 
       {/* Lower Right Blue Glow */}
       <div
-        className="absolute -right-[250px] -bottom-[250px]"
+        className="absolute -right-[250px] bottom-20"
         style={{
           width: "750px",
           height: "750px",
@@ -80,7 +81,9 @@ export default function CourseTakeaways() {
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Heading */}
         <div className="mb-16 text-center">
-          <h2 className="text-4xl font-light tracking-tight text-white md:text-5xl">
+         
+
+          <h2 className="text-[54px] font-light tracking-tight text-white md:text-5xl">
             Course Takeaways
           </h2>
 
@@ -116,6 +119,7 @@ export default function CourseTakeaways() {
               text-black
               transition-all
               hover:scale-105
+              hover:bg-gray-100
             "
           >
             Download Program Curriculum
@@ -146,14 +150,18 @@ function Card({
         to-white/[0.02]
         backdrop-blur-xl
         shadow-[0_0_50px_rgba(59,130,246,0.12)]
+        transition-all
+        duration-300
+        hover:border-blue-500/30
+        hover:shadow-[0_0_60px_rgba(59,130,246,0.2)]
       "
     >
       {/* Grid Overlay */}
       <div
         className="
-          absolute inset-0 opacity-[0.04]
-          [background-image:linear-gradient(rgba(255,255,255,0.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.35)_1px,transparent_1px)]
-          [background-size:22px_22px]
+          absolute inset-0 opacity-[0.08]
+          [background-image:linear-gradient(rgba(255,255,255,0.35)_2px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.35)_1px,transparent_1px)]
+          [background-size:50px_50px]
         "
       />
 
@@ -161,8 +169,8 @@ function Card({
       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent" />
 
       <div className="relative p-7">
-        <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs text-blue-400">
-          {badge}
+        <span className="inline-flex items-center  rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-2 text-xs text-blue-400">
+          <GoDotFill  className="mr-2" />{badge}
         </span>
 
         <h3 className="mt-5 text-2xl font-semibold leading-tight text-white">
@@ -177,9 +185,14 @@ function Card({
           Key Learning Areas:
         </h4>
 
-        <ul className="mt-3 space-y-2 text-sm text-gray-300">
+        <ul className="mt-3 space-y-4 text-sm text-gray-300">
           {learning.map((item, i) => (
-            <li key={i}>• {item}</li>
+            <li key={i} className="flex items-start gap-2 group">
+              <span className="text-yellow-500 mt-0.5 transition-transform duration-200 group-hover:translate-x-1">
+                ➤
+              </span>
+              <span>{item}</span>
+            </li>
           ))}
         </ul>
 
@@ -189,9 +202,14 @@ function Card({
               Hands-On Activities
             </h4>
 
-            <ul className="mt-3 space-y-2 text-sm text-gray-300">
+            <ul className="mt-3 space-y-3 text-sm text-gray-300">
               {activities.map((item, i) => (
-                <li key={i}>• {item}</li>
+                <li key={i} className="flex items-start gap-2 group">
+                  <span className="text-blue-400 mt-0.5 transition-transform duration-200 group-hover:translate-x-1">
+                    ▶
+                  </span>
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
           </>
