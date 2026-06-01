@@ -1,93 +1,215 @@
 export default function Header() {
   return (
-    <header className="relative bg-[#050505] min-h-screen text-white overflow-hidden">
-      {/* Top Right Glow */}
-       {/* Left Glow */}
-      <div className="absolute right-0 top-0 h-full w-[400px] bg-[#0055FE]/30 blur-[150px]" />
-
+    <header className="relative min-h-screen overflow-hidden bg-black text-white">
+      {/* Top Right Blue Glow */}
       <div
-        className="absolute top-0 right-0 w-[700px] h-[700px]"
-        // style={{
-        //   background:
-        //     "radial-gradient(circle, rgba(0,85,254,0.35) 0%, rgba(0,85,254,0) 70%)",
-        // }}
+        className="
+          absolute
+          top-[-320px]
+          right-[-180px]
+          w-[950px]
+          h-[950px]
+          rounded-full
+          bg-[#0055FE]
+          opacity-35
+          blur-[240px]
+        "
       />
 
-      <div className="relative max-w-[1440px] mx-auto px-16 py-20">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Content */}
+      {/* Secondary Glow */}
+      <div
+        className="
+          absolute
+          top-[20px]
+          right-[50px]
+          w-[700px]
+          h-[700px]
+          rounded-full
+          bg-[#003DFF]
+          opacity-25
+          blur-[180px]
+        "
+      />
+
+      {/* Background Overlay */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `
+            radial-gradient(
+              circle at 90% 10%,
+              rgba(0,85,254,0.40) 0%,
+              rgba(0,85,254,0.20) 25%,
+              rgba(0,85,254,0.08) 45%,
+              transparent 70%
+            ),
+            linear-gradient(
+              180deg,
+              #000000 0%,
+              #000000 100%
+            )
+          `,
+        }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 max-w-[1440px] mx-auto px-24 py-24">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
+          {/* Left Section */}
           <div>
-            <h1 className="text-[70px] leading-[85px] font-bold tracking-[-2px] max-w-[650px]">
+            <h1
+              className="
+                text-[72px]
+                leading-[82px]
+                font-semibold
+                tracking-[-3px]
+                max-w-[650px]
+                bg-gradient-to-r
+                from-[#FFFFFF]
+                via-[#DADADA]
+                to-[#8B8B8B]
+                bg-clip-text
+                text-transparent
+              "
+            >
               AI for Modern
               <br />
               Project Managers
             </h1>
 
-            <h2 className="text-[24px] text-[#D4A843] font-medium mt-8">
+            <h2 className="text-[#F2C94C] text-[18px] font-medium mt-10">
               Instructor-Led Live + Recorded Sessions
             </h2>
 
-            <p className="text-[22px] leading-[34px] text-gray-300 mt-4 max-w-[600px]">
+            <p className="text-[18px] leading-[38px] text-[#E2E2E2] mt-2 max-w-[620px]">
               Lead AI-powered projects with confidence, speed, and strategic
               clarity.
             </p>
 
-            <div className="mt-12">
-              <h3 className="text-[23px] text-gray-400 mb-4">
+            <div className="mt-14">
+              <h3 className="text-[#A8A8A8] text-[16px] mb-4">
                 Next Available Date:
               </h3>
 
-              <div className="inline-flex items-center rounded-xl bg-[#D4A329]/10 border border-[#2A2A2A] px-8 py-3">
-                <span className="text-white text-lg">
+              <div
+                className="
+                  inline-flex
+                  items-center
+                  rounded-xl
+                  border
+                  border-[#232323]
+                  bg-gradient-to-r
+                  from-[#171717]
+                  via-[#1A1A1A]
+                  to-[#111111]
+                  px-10
+                  py-4
+                  shadow-[0_0_20px_rgba(0,85,254,0.08)]
+                "
+              >
+                <span className="text-white font-medium">
                   May 30 – 31, 2026 | 10 AM to 1 PM EDT
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Right Content */}
+          {/* Right Section */}
           <div>
-            <div className="w-full h-[350px] rounded-xl bg-gray-300" />
+            <div
+              className="
+                w-full
+                h-[320px]
+                rounded-2xl
+                bg-[#D9D9D9]
+                border
+                border-white/10
+                shadow-[0_0_30px_rgba(0,0,0,0.4)]
+              "
+            />
 
-            <div className="flex gap-4 mt-6">
-              <button className="flex-1 h-[58px] rounded-lg bg-gradient-to-b from-[#0055FE] to-[#8059E3] text-white font-medium transition duration-300 hover:opacity-90">
+            <div className="flex gap-4 mt-8">
+              <button
+                className="
+                  flex-1
+                  h-[58px]
+                  rounded-xl
+                  bg-gradient-to-r
+                  from-[#0066FF]
+                  via-[#4B6BFF]
+                  to-[#8B5CF6]
+                  text-white
+                  font-medium
+                  shadow-[0_0_30px_rgba(0,85,254,0.5)]
+                  transition-all
+                  duration-300
+                  hover:scale-[1.02]
+                "
+              >
                 Enroll Now
               </button>
 
-              <button className="flex-1 h-[58px] rounded-lg bg-white text-black font-medium transition duration-300 hover:bg-gray-100">
+              <button
+                className="
+                  flex-1
+                  h-[58px]
+                  rounded-xl
+                  bg-[#EAEAEA]
+                  text-black
+                  font-medium
+                  hover:bg-white
+                  transition-all
+                "
+              >
                 Download Brochure
               </button>
             </div>
           </div>
         </div>
 
-        {/* Bottom Stats Card */}
-        <div className="mt-20 rounded-2xl bg-[#171717] border border-[#1E1E1E] border-b-[#0055FE] border-b-2 p-10">
+        {/* Bottom Information Card */}
+        <div
+          className="
+            mt-24
+            rounded-[24px]
+            bg-[#101010]
+            border
+            border-[#1C1C1C]
+            border-b-[2px]
+            border-b-[#0055FE]
+            p-10
+            shadow-[0_0_40px_rgba(0,85,254,0.08)]
+          "
+        >
           <div className="grid md:grid-cols-4 gap-10">
             <div>
-              <p className="text-gray-400 text-sm mb-2">Format</p>
-              <h3 className="text-[23px] font-medium leading-[30px]">
-                Live Instructor-led + On-Demand Sessions
+              <p className="text-[#7A7A7A] text-sm mb-3">Format</p>
+              <h3 className="text-[20px] font-medium leading-[32px]">
+                Live Instructor-led
+                <br />
+                + On-Demand
+                <br />
+                Sessions
               </h3>
             </div>
 
             <div>
-              <p className="text-gray-400 text-sm mb-2">
+              <p className="text-[#7A7A7A] text-sm mb-3">
                 Admission Duration
               </p>
-              <h3 className="text-[23px] font-medium">8 hours</h3>
+              <h3 className="text-[20px] font-medium">8 hours</h3>
             </div>
 
             <div>
-              <p className="text-gray-400 text-sm mb-2">
+              <p className="text-[#7A7A7A] text-sm mb-3">
                 Program Validity
               </p>
-              <h3 className="text-[23px] font-medium">$289</h3>
+              <h3 className="text-[20px] font-medium">$289</h3>
             </div>
 
             <div>
-              <p className="text-gray-400 text-sm mb-2">Time</p>
-              <h3 className="text-[23px] font-medium">
+              <p className="text-[#7A7A7A] text-sm mb-3">Time</p>
+              <h3 className="text-[20px] font-medium">
                 10 AM to 1 PM EDT
               </h3>
             </div>

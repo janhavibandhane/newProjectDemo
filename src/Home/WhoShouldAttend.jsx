@@ -1,5 +1,3 @@
-// import { Boxes } from "lucide-react";
-
 export default function WhoShouldAttend() {
   const attendees = [
     "Project Managers, Program Managers, Delivery Managers",
@@ -10,33 +8,58 @@ export default function WhoShouldAttend() {
   ];
 
   return (
-    <section className="relative bg-[#050505] py-28 overflow-hidden">
-      {/* Top Right Glow */}
+    <section className="relative bg-black py-28 overflow-hidden">
+      {/* Middle Right Blue Glow */}
       <div
-        className="absolute top-0 right-0 w-[700px] h-[700px]"
+        className="absolute right-[-300px] top-1/2 -translate-y-1/2"
         style={{
+          width: "850px",
+          height: "850px",
           background:
-            "radial-gradient(circle, rgba(0,85,254,0.35) 0%, rgba(0,85,254,0) 70%)",
+            "radial-gradient(circle, rgba(0,85,254,0.45) 0%, rgba(0,85,254,0.22) 35%, rgba(0,85,254,0.08) 55%, transparent 75%)",
+          filter: "blur(150px)",
         }}
       />
 
-      {/* Bottom Left Glow */}
+      {/* Background Overlay */}
       <div
-        className="absolute bottom-0 left-0 w-[600px] h-[600px]"
+        className="absolute inset-0"
         style={{
-          background:
-            "radial-gradient(circle, rgba(0,85,254,0.25) 0%, rgba(0,85,254,0) 70%)",
+          background: `
+            radial-gradient(
+              circle at 90% 50%,
+              rgba(0,85,254,0.18) 0%,
+              rgba(0,85,254,0.08) 25%,
+              transparent 60%
+            ),
+            linear-gradient(
+              180deg,
+              #030303 0%,
+              #000000 100%
+            )
+          `,
         }}
       />
 
-      <div className="relative max-w-[1440px] mx-auto px-6">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6">
         {/* Heading */}
         <div className="text-center">
-          <h2 className="text-[56px] font-medium text-white">
+          <h2
+            className="
+              text-[56px]
+              font-semibold
+              bg-gradient-to-r
+              from-[#FFFFFF]
+              via-[#DADADA]
+              to-[#8B8B8B]
+              bg-clip-text
+              text-transparent
+            "
+          >
             Who Should Attend?
           </h2>
 
-          <p className="text-[#D4A843] text-[24px] mt-3">
+          <p className="text-[#F2C94C] text-[24px] mt-3">
             This course is ideal for:
           </p>
         </div>
@@ -48,14 +71,26 @@ export default function WhoShouldAttend() {
             {attendees.slice(0, 3).map((item, index) => (
               <div
                 key={index}
-                className="w-[240px] h-[140px] rounded-[20px] bg-[#101010] border border-white/5 flex flex-col items-center justify-center text-center px-5"
+                className="
+                  w-[240px]
+                  h-[140px]
+                  rounded-[20px]
+                  bg-[#101010]
+                  border
+                  border-[#1C1C1C]
+                  shadow-[0_0_20px_rgba(0,85,254,0.05)]
+                  flex
+                  flex-col
+                  items-center
+                  justify-center
+                  text-center
+                  px-5
+                  transition-all
+                  duration-300
+                  hover:border-[#0055FE]/40
+                  hover:shadow-[0_0_30px_rgba(0,85,254,0.12)]
+                "
               >
-                {/* <Boxes
-                  size={26}
-                  className="text-[#A855F7] mb-4"
-                  strokeWidth={1.5}
-                /> */}
-
                 <p className="text-white text-[15px] leading-6">
                   {item}
                 </p>
@@ -68,14 +103,26 @@ export default function WhoShouldAttend() {
             {attendees.slice(3).map((item, index) => (
               <div
                 key={index}
-                className="w-[240px] h-[140px] rounded-[20px] bg-[#101010] border border-white/5 flex flex-col items-center justify-center text-center px-5"
+                className="
+                  w-[240px]
+                  h-[140px]
+                  rounded-[20px]
+                  bg-[#101010]
+                  border
+                  border-[#1C1C1C]
+                  shadow-[0_0_20px_rgba(0,85,254,0.05)]
+                  flex
+                  flex-col
+                  items-center
+                  justify-center
+                  text-center
+                  px-5
+                  transition-all
+                  duration-300
+                  hover:border-[#0055FE]/40
+                  hover:shadow-[0_0_30px_rgba(0,85,254,0.12)]
+                "
               >
-                {/* <Boxes
-                  size={26}
-                  className="text-[#A855F7] mb-4"
-                  strokeWidth={1.5}
-                /> */}
-
                 <p className="text-white text-[15px] leading-6">
                   {item}
                 </p>
@@ -90,7 +137,24 @@ export default function WhoShouldAttend() {
             No deep technical background is required
           </p>
 
-          <button className="mt-8 h-[58px] px-14 rounded-lg text-white font-medium bg-gradient-to-b from-[#0055FE] to-[#8059E3] hover:opacity-90 transition">
+          <button
+            className="
+              mt-8
+              h-[58px]
+              px-14
+              rounded-xl
+              text-white
+              font-medium
+              bg-gradient-to-r
+              from-[#0066FF]
+              via-[#4B6BFF]
+              to-[#8B5CF6]
+              shadow-[0_0_30px_rgba(0,85,254,0.45)]
+              transition-all
+              duration-300
+              hover:scale-[1.02]
+            "
+          >
             Enroll Now
           </button>
         </div>

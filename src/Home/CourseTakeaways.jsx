@@ -1,4 +1,3 @@
-
 export default function CourseTakeaways() {
   const cards = [
     {
@@ -54,9 +53,29 @@ export default function CourseTakeaways() {
 
   return (
     <section className="relative overflow-hidden bg-black py-24">
-      {/* Background Glow */}
-      <div className="absolute -left-32 -top-32 h-[500px] w-[500px] rounded-full bg-blue-700/30 blur-[140px]" />
-      <div className="absolute -bottom-32 -right-32 h-[500px] w-[500px] rounded-full bg-blue-700/30 blur-[140px]" />
+      {/* Upper Left Blue Glow */}
+      <div
+        className="absolute -left-[250px] -top-[250px]"
+        style={{
+          width: "750px",
+          height: "750px",
+          background:
+            "radial-gradient(circle, rgba(0,85,254,0.45) 0%, rgba(0,85,254,0.22) 35%, rgba(0,85,254,0.08) 55%, transparent 75%)",
+          filter: "blur(140px)",
+        }}
+      />
+
+      {/* Lower Right Blue Glow */}
+      <div
+        className="absolute -right-[250px] -bottom-[250px]"
+        style={{
+          width: "750px",
+          height: "750px",
+          background:
+            "radial-gradient(circle, rgba(0,85,254,0.40) 0%, rgba(0,85,254,0.18) 35%, rgba(0,85,254,0.06) 55%, transparent 75%)",
+          filter: "blur(140px)",
+        }}
+      />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Heading */}
@@ -86,7 +105,19 @@ export default function CourseTakeaways() {
 
         {/* Button */}
         <div className="mt-10 flex justify-center">
-          <button className="rounded-lg bg-white px-8 py-3 text-sm font-medium text-black transition-all hover:scale-105">
+          <button
+            className="
+              rounded-lg
+              bg-white
+              px-8
+              py-3
+              text-sm
+              font-medium
+              text-black
+              transition-all
+              hover:scale-105
+            "
+          >
             Download Program Curriculum
           </button>
         </div>

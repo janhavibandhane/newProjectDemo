@@ -1,87 +1,147 @@
-
 export default function InstructorSection() {
   return (
-    <section className="relative bg-[#050505] py-24 overflow-hidden">
-      {/* Left Glow */}
+    <section className="relative overflow-hidden bg-black py-24">
+      {/* Left Blue Glow */}
       <div
-        className="absolute left-0 top-0 w-[700px] h-[700px]"
+        className="absolute left-[-300px] top-1/2 -translate-y-1/2"
         style={{
+          width: "900px",
+          height: "900px",
           background:
-            "radial-gradient(circle, rgba(0,85,254,0.35) 0%, rgba(0,85,254,0) 70%)",
+            "radial-gradient(circle, rgba(0,45,180,0.75) 0%, rgba(0,30,120,0.45) 30%, rgba(0,15,60,0.15) 60%, transparent 80%)",
+          filter: "blur(180px)",
         }}
       />
 
-      <div className="relative max-w-[1440px] mx-auto px-16">
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6">
         {/* Top Content */}
         <div className="text-center">
-          <h2 className="text-[56px] text-white font-medium">
+          <h2 className="text-[64px] font-light tracking-[-2px] text-white">
             What Makes This Course Different?
           </h2>
 
-          <p className="text-[#D4A843] text-[24px] mt-6 font-medium">
+          <p className="mt-5 text-[26px] font-medium text-[#D4A843]">
             Practical. Strategic. Immediately Applicable.
           </p>
 
-          <p className="text-white text-[22px] leading-[1.8] mt-6 max-w-[900px] mx-auto">
+          <p className="mx-auto mt-6 max-w-[900px] text-[22px] leading-[1.7] text-[#EAEAEA]">
             This is not a theoretical AI course.
             <br />
             It is designed specifically for project professionals who need to
             apply AI in real delivery environments—without writing code,
             without technical complexity, and without vague theory.
           </p>
+        </div>
 
-          <div className="inline-flex items-center px-6 py-2 mt-10 rounded-lg bg-[#171717] border border-white/10">
-            <span className="text-[#0055FE] mr-2">•</span>
-            <span className="text-white">Instructor</span>
+        {/* Instructor Badge */}
+        <div className="mt-16 flex justify-center">
+          <div
+            className="
+              flex
+              items-center
+              gap-2
+              rounded-full
+              border
+              border-[#1E2E5E]
+              bg-[#0B0F1A]
+              px-6
+              py-2
+            "
+          >
+            <span className="h-2 w-2 rounded-full bg-white" />
+            <span className="text-sm text-white">
+              Instructor
+            </span>
           </div>
         </div>
 
+        {/* Instructor Heading */}
+        <h3 className="mt-8 text-center text-[58px] font-light text-white">
+          Meet Your Instructor
+        </h3>
+
         {/* Instructor Section */}
-        <div className="mt-20">
-          <h2 className="text-center text-[56px] text-white font-medium mb-16">
-            Meet Your Instructor
-          </h2>
+        <div className="mt-12 grid items-center gap-14 lg:grid-cols-2">
+          {/* Instructor Card */}
+          <div className="flex justify-center lg:justify-start">
+            <div
+              className="
+                relative
+                h-[460px]
+                w-[420px]
+                overflow-hidden
+                rounded-[26px]
+                border
+                border-[#2B3D6E]
+                bg-[#D9D9D9]
+                shadow-[0_0_40px_rgba(0,85,254,0.12)]
+              "
+            >
+              {/* Image Placeholder */}
+              <div className="h-full w-full bg-[#D9D9D9]" />
 
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Instructor Card */}
-            <div className="max-w-[420px]">
-              <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[#171717] shadow-lg">
-                <img
-                  src=""
-                  alt="Instructor"
-                  className="w-full h-[420px] object-cover"
-                />
+              {/* Name Overlay */}
+              <div
+                className="
+                  absolute
+                  bottom-4
+                  left-4
+                  right-4
+                  rounded-2xl
+                  bg-[#05070D]/95
+                  px-5
+                  py-4
+                  backdrop-blur-md
+                "
+              >
+                <h4 className="text-[18px] font-medium text-white">
+                  Malaya A Upadhaya
+                </h4>
 
-                <div className="p-6 bg-[#050505]">
-                  <h3 className="text-white text-[32px] font-medium">
-                    Malaya A Upadhaya
-                  </h3>
-
-                  <p className="text-gray-400 mt-2">
-                    Chief Growth Officer, SalesChoice Inc.
-                  </p>
-                </div>
+                <p className="mt-1 text-sm text-[#A8A8A8]">
+                  Chief Growth Officer, SalesChoice Inc,
+                </p>
               </div>
             </div>
+          </div>
 
-            {/* Content */}
-            <div>
-              <p className="text-[22px] leading-[1.9] text-white">
-                <span className="text-[#D4A843] font-medium">
-                  Malay Upadhyay
-                </span>{" "}
-                is a globally recognized AI transformation expert, author, and
-                instructor with the United States Artificial Intelligence
-                Institute (USAII®). He has led AI initiatives across healthcare,
-                telecom, logistics, and SaaS industries, contributed to European
-                AI policy discussions, and specializes in AI automation,
-                business transformation, and AI-driven operational leadership.
-              </p>
+          {/* Right Content */}
+          <div>
+            <p className="text-[20px] leading-[2] text-[#EAEAEA]">
+              <span className="text-[#D4A843]">
+                Malay Upadhyay
+              </span>{" "}
+              is a globally recognized AI transformation expert,
+              author, and instructor with the United States Artificial
+              Intelligence Institute (USAII®). He has led AI initiatives
+              across healthcare, telecom, logistics, and SaaS industries,
+              contributed to European AI policy discussions, and specializes
+              in AI automation, business transformation, and AI-driven
+              operational leadership.
+            </p>
 
-              <button className="mt-10 px-10 h-[58px] rounded-lg bg-gradient-to-b from-[#0055FE] to-[#8059E3] text-white font-medium">
-                View More
-              </button>
-            </div>
+            <button
+              className="
+                mt-10
+                h-[54px]
+                min-w-[160px]
+                rounded-xl
+                bg-gradient-to-r
+                from-[#0066FF]
+                via-[#4B6BFF]
+                to-[#8B5CF6]
+                px-8
+                text-sm
+                font-medium
+                text-white
+                shadow-[0_0_25px_rgba(0,85,254,0.45)]
+                transition-all
+                duration-300
+                hover:scale-[1.02]
+              "
+            >
+              View More
+            </button>
           </div>
         </div>
       </div>
