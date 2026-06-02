@@ -3,6 +3,8 @@ import { BsPersonFillGear } from "react-icons/bs";
 import { FaUsers } from "react-icons/fa";
 import { MdSupportAgent } from "react-icons/md";
 import { GiBullseye } from "react-icons/gi";
+import { motion } from "framer-motion";
+
 export default function WhoShouldAttend() {
   const attendees = [
     {
@@ -27,27 +29,52 @@ export default function WhoShouldAttend() {
     },
   ];
 
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+  };
+
   return (
-    <section className="relative bg-black py-28 overflow-hidden">
-   {/* Right Center Blue Glow */}
-<div
-  className="absolute right-[-300px] top-1/2 -translate-y-1/2"
-  style={{
-    width: "900px",
-    height: "900px",
-    background:
-      "radial-gradient(circle, rgba(0,85,254,0.45) 0%, rgba(0,85,254,0.22) 35%, rgba(0,85,254,0.08) 55%, transparent 75%)",
-    filter: "blur(140px)",
-  }}
-/>
+    <section className="relative bg-black py-20 md:py-28 overflow-hidden">
+      {/* Right Center Blue Glow */}
+      <div
+        className="absolute right-[-300px] top-1/2 -translate-y-1/2"
+        style={{
+          width: "900px",
+          height: "900px",
+          background:
+            "radial-gradient(circle, rgba(0,85,254,0.45) 0%, rgba(0,85,254,0.22) 35%, rgba(0,85,254,0.08) 55%, transparent 75%)",
+          filter: "blur(140px)",
+        }}
+      />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6">
         {/* Heading */}
         <div className="text-center">
-          <h2
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
             className="
-              text-[54px]
-              font-light tracking-[-2px]
+              text-[32px]
+              sm:text-[44px]
+              md:text-[54px]
+              font-light tracking-[-1px]
+              sm:tracking-[-2px]
               bg-gradient-to-r
               from-[#FFFFFF]
               via-[#DADADA]
@@ -57,22 +84,29 @@ export default function WhoShouldAttend() {
             "
           >
             Who Should Attend?
-          </h2>
+          </motion.h2>
 
-          <p className="text-[#F2C94C] text-[24px] mt-3">
+          <p className="text-[#F2C94C] text-[18px] sm:text-[24px] mt-3">
             This course is ideal for:
           </p>
         </div>
 
         {/* Cards */}
-        <div className="mt-16 flex flex-col items-center gap-8">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="mt-16 flex flex-col items-center gap-8"
+        >
           {/* First Row */}
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center w-full max-w-[800px]">
             {attendees.slice(0, 3).map((item, index) => {
               const Icon = item.icon;
               return (
-                <div
+                <motion.div
                   key={index}
+                  variants={cardVariants}
                   className="
                     w-[240px]
                     h-[140px]
@@ -97,18 +131,19 @@ export default function WhoShouldAttend() {
                   <p className="text-white text-[15px] leading-6">
                     {item.title}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
 
           {/* Second Row */}
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 justify-items-center w-full max-w-[530px]">
             {attendees.slice(3).map((item, index) => {
               const Icon = item.icon;
               return (
-                <div
+                <motion.div
                   key={index}
+                  variants={cardVariants}
                   className="
                     w-[240px]
                     h-[140px]
@@ -133,15 +168,15 @@ export default function WhoShouldAttend() {
                   <p className="text-white text-[15px] leading-6">
                     {item.title}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Bottom Text */}
         <div className="text-center mt-16">
-          <p className="text-white text-[32px] font-medium">
+          <p className="text-white text-[20px] sm:text-[26px] md:text-[32px] font-medium">
             No deep technical background is required
           </p>
 

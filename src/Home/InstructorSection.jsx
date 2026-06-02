@@ -1,6 +1,8 @@
+import { motion } from "framer-motion";
+
 export default function InstructorSection() {
   return (
-    <section className="relative overflow-hidden bg-black py-24">
+    <section className="relative overflow-hidden bg-black py-16 md:py-24">
       {/* Left Blue Glow */}
       <div
         className="absolute left-[-300px] top-1/2 -translate-y-1/2"
@@ -15,23 +17,29 @@ export default function InstructorSection() {
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-6">
         {/* Top Content */}
-        <div className="text-center">
-          <h2 className="text-[60px] font-light tracking-[-2px] text-white">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center"
+        >
+          <h2 className="text-[32px] sm:text-[44px] md:text-[60px] font-light tracking-[-1px] sm:tracking-[-2px] text-white">
             What Makes This Course Different?
           </h2>
 
-          <p className="mt-5 text-[26px] font-medium text-[#D4A843]">
+          <p className="mt-5 text-[18px] sm:text-[22px] md:text-[26px] font-medium text-[#D4A843]">
             Practical. Strategic. Immediately Applicable.
           </p>
 
-          <p className="mx-auto mt-6 max-w-[900px] text-[22px] leading-[1.7] text-[#EAEAEA]">
+          <p className="mx-auto mt-6 max-w-[900px] text-[16px] sm:text-[18px] md:text-[22px] leading-[1.7] text-[#EAEAEA]">
             This is not a theoretical AI course.
             <br />
             It is designed specifically for project professionals who need to
             apply AI in real delivery environments—without writing code, without
             technical complexity, and without vague theory.
           </p>
-        </div>
+        </motion.div>
 
         {/* Instructor Badge */}
         <div className="mt-16 flex justify-center">
@@ -54,19 +62,33 @@ export default function InstructorSection() {
         </div>
 
         {/* Instructor Heading */}
-        <h3 className="mt-8 text-center text-[58px] font-light text-white">
+        <motion.h3
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-8 text-center text-[32px] sm:text-[44px] md:text-[58px] font-light text-white"
+        >
           Meet Your Instructor
-        </h3>
+        </motion.h3>
 
         {/* Instructor Section */}
-        <div className="mt-12 grid items-center gap-14 lg:grid-cols-2">
+        <div className="mt-12 grid items-center gap-10 lg:gap-14 lg:grid-cols-2">
           {/* Instructor Card */}
-          <div className="flex justify-center lg:justify-start">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex justify-center lg:justify-start w-full"
+          >
             <div
               className="
                 relative
-                h-[460px]
-                w-[420px]
+                h-[380px]
+                sm:h-[460px]
+                w-full
+                max-w-[420px]
                 overflow-hidden
                 rounded-[26px]
                 border
@@ -76,7 +98,6 @@ export default function InstructorSection() {
               "
             >
               <img src="/Images/img.png" alt="Project Image" className="w-full h-full object-cover" />
-
 
               {/* Name Overlay */}
               <div
@@ -92,8 +113,6 @@ export default function InstructorSection() {
                   backdrop-blur-md
                 "
               >
-                
-
                 <h4 className="text-[18px] font-medium text-white">
                   Malaya A Upadhaya
                 </h4>
@@ -103,11 +122,16 @@ export default function InstructorSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Content */}
-          <div>
-            <p className="text-[20px] leading-[2] text-[#EAEAEA]">
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <p className="text-[16px] sm:text-[18px] md:text-[20px] leading-[1.8] sm:leading-[2] text-[#EAEAEA]">
               <span className="text-[#D4A843]">Malay Upadhyay</span> is a
               globally recognized AI transformation expert, author, and
               instructor with the United States Artificial Intelligence
@@ -139,7 +163,7 @@ export default function InstructorSection() {
             >
               View More
             </button>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

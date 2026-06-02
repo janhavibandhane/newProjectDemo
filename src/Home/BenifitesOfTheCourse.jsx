@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export default function BenifitesOfTheCourse() {
   const benefits = [
     {
@@ -32,8 +34,26 @@ export default function BenifitesOfTheCourse() {
     },
   ];
 
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 25 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+  };
+
   return (
-    <section className="relative overflow-hidden bg-black py-24 px-6">
+    <section className="relative overflow-hidden bg-black py-20 md:py-24 px-6">
       {/* Dark Blue Left Glow */}
       <div
         className="absolute left-[-250px] top-1/2 -translate-y-1/2"
@@ -48,15 +68,28 @@ export default function BenifitesOfTheCourse() {
 
       <div className="relative z-10 max-w-[1180px] mx-auto">
         {/* Heading */}
-        <h2 className="text-center text-white text-[64px] font-light tracking-[-2px] mb-14">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center text-white text-[32px] sm:text-[48px] md:text-[64px] font-light tracking-[-1px] sm:tracking-[-2px] mb-10 md:mb-14"
+        >
           Benefits of the Course
-        </h2>
+        </motion.h2>
 
         {/* Cards */}
-        <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid lg:grid-cols-3 md:grid-cols-2 gap-8"
+        >
           {benefits.map((item, index) => (
-            <div
+            <motion.div
               key={index}
+              variants={cardVariants}
               className="
                 min-h-[265px]
                 rounded-[22px]
@@ -102,12 +135,12 @@ export default function BenifitesOfTheCourse() {
               >
                 {item.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* CTA */}
-        <div className="flex justify-center mt-8">
+        <div className="flex justify-center mt-12">
           <button
             className="
               h-[52px]

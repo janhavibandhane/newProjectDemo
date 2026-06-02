@@ -1,4 +1,6 @@
 import { GoDotFill } from "react-icons/go";
+import { motion } from "framer-motion";
+
 export default function CourseTakeaways() {
   const cards = [
     {
@@ -52,8 +54,26 @@ export default function CourseTakeaways() {
     },
   ];
 
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.15,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: "easeOut" },
+    },
+  };
+
   return (
-    <section className="relative overflow-hidden bg-black py-24">
+    <section className="relative overflow-hidden bg-black py-16 md:py-24">
       {/* Upper Left Blue Glow */}
       <div
         className="absolute -left-[250px] top-60"
@@ -81,33 +101,50 @@ export default function CourseTakeaways() {
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Heading */}
         <div className="mb-16 text-center">
-         
-
-          <h2 className="text-[54px] font-light tracking-tight text-white md:text-5xl">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-[32px] sm:text-[44px] md:text-[54px] font-light tracking-[-1px] sm:tracking-[-2px] text-white"
+          >
             Course Takeaways
-          </h2>
+          </motion.h2>
 
           <p className="mt-3 text-sm font-medium text-yellow-400">
             Live Session: May 30, 2026
           </p>
         </div>
 
-        {/* Top Cards */}
-        <div className="grid gap-8 md:grid-cols-2">
-          {cards.slice(0, 2).map((card, index) => (
-            <Card key={index} {...card} />
-          ))}
-        </div>
-
-        {/* Bottom Card */}
-        <div className="mt-8 flex justify-center">
-          <div className="w-full max-w-[520px]">
-            <Card {...cards[2]} />
+        {/* Cards Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="space-y-8"
+        >
+          <div className="grid gap-8 md:grid-cols-2">
+            {cards.slice(0, 2).map((card, index) => (
+              <motion.div key={index} variants={cardVariants}>
+                <Card {...card} />
+              </motion.div>
+            ))}
           </div>
-        </div>
+
+          {/* Bottom Card */}
+          <motion.div
+            variants={cardVariants}
+            className="flex justify-center"
+          >
+            <div className="w-full max-w-[520px]">
+              <Card {...cards[2]} />
+            </div>
+          </motion.div>
+        </motion.div>
 
         {/* Button */}
-        <div className="mt-10 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <button
             className="
               rounded-lg
@@ -154,6 +191,7 @@ function Card({
         duration-300
         hover:border-blue-500/30
         hover:shadow-[0_0_60px_rgba(59,130,246,0.2)]
+        h-full
       "
     >
       {/* Grid Overlay */}
@@ -168,41 +206,43 @@ function Card({
       {/* Soft Glow */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent" />
 
-      <div className="relative p-7">
-        <span className="inline-flex items-center  rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-2 text-xs text-blue-400">
-          <GoDotFill  className="mr-2" />{badge}
-        </span>
+      <div className="relative p-6 sm:p-7 flex flex-col h-full justify-between">
+        <div>
+          <span className="inline-flex items-center rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs text-blue-400">
+            <GoDotFill className="mr-2" />{badge}
+          </span>
 
-        <h3 className="mt-5 text-2xl font-semibold leading-tight text-white">
-          {title}
-        </h3>
+          <h3 className="mt-5 text-xl sm:text-2xl font-semibold leading-tight text-white">
+            {title}
+          </h3>
 
-        <p className="mt-4 text-sm leading-relaxed text-gray-400">
-          {description}
-        </p>
+          <p className="mt-4 text-xs sm:text-sm leading-relaxed text-gray-400">
+            {description}
+          </p>
 
-        <h4 className="mt-6 text-xl font-semibold text-white">
-          Key Learning Areas:
-        </h4>
+          <h4 className="mt-6 text-lg sm:text-xl font-semibold text-white">
+            Key Learning Areas:
+          </h4>
 
-        <ul className="mt-3 space-y-4 text-sm text-gray-300">
-          {learning.map((item, i) => (
-            <li key={i} className="flex items-start gap-2 group">
-              <span className="text-yellow-500 mt-0.5 transition-transform duration-200 group-hover:translate-x-1">
-                ➤
-              </span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+          <ul className="mt-3 space-y-3 sm:space-y-4 text-xs sm:text-sm text-gray-300">
+            {learning.map((item, i) => (
+              <li key={i} className="flex items-start gap-2 group">
+                <span className="text-yellow-500 mt-0.5 transition-transform duration-200 group-hover:translate-x-1">
+                  ➤
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {activities && (
-          <>
-            <h4 className="mt-6 text-xl font-semibold text-white">
+          <div className="mt-6">
+            <h4 className="text-lg sm:text-xl font-semibold text-white">
               Hands-On Activities
             </h4>
 
-            <ul className="mt-3 space-y-3 text-sm text-gray-300">
+            <ul className="mt-3 space-y-3 text-xs sm:text-sm text-gray-300">
               {activities.map((item, i) => (
                 <li key={i} className="flex items-start gap-2 group">
                   <span className="text-blue-400 mt-0.5 transition-transform duration-200 group-hover:translate-x-1">
@@ -212,7 +252,7 @@ function Card({
                 </li>
               ))}
             </ul>
-          </>
+          </div>
         )}
       </div>
     </div>

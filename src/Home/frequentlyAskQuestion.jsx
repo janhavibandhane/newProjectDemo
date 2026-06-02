@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function FrequentlyAskQuestion() {
   const faqs = [
@@ -37,7 +38,7 @@ export default function FrequentlyAskQuestion() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-black py-28">
+    <section className="relative overflow-hidden bg-black py-20 md:py-28">
       {/* Premium Dark Blue Glow - Lower Right */}
       <div
         className="absolute right-[-320px] top-[65%] -translate-y-1/2"
@@ -52,18 +53,26 @@ export default function FrequentlyAskQuestion() {
 
       <div className="relative z-10 mx-auto max-w-[900px] px-6">
         {/* Heading */}
-        <h2
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
           className="
-            mb-14
+            mb-10
+            md:mb-14
             text-center
-            text-[60px]
+            text-[32px]
+            sm:text-[44px]
+            md:text-[60px]
             font-light
-            tracking-[-2px]
+            tracking-[-1px]
+            sm:tracking-[-2px]
             text-white
           "
         >
           Frequently Asked Questions (FAQs)
-        </h2>
+        </motion.h2>
 
         {/* FAQ List */}
         <div className="space-y-5">
@@ -90,35 +99,47 @@ export default function FrequentlyAskQuestion() {
                     w-full
                     items-center
                     justify-between
-                    px-8
-                    py-7
+                    px-6
+                    sm:px-8
+                    py-5
+                    sm:py-7
                     text-left
                   "
                 >
-                  <span className="text-[20px] font-medium text-white">
+                  <span className="text-[16px] sm:text-[20px] font-medium text-white pr-4">
                     {index + 1}. {faq.question}
                   </span>
 
                   {isOpen ? (
                     <Minus
-                      size={24}
+                      size={20}
                       className="flex-shrink-0 text-[#B5B5B5]"
                     />
                   ) : (
                     <Plus
-                      size={24}
+                      size={20}
                       className="flex-shrink-0 text-[#B5B5B5]"
                     />
                   )}
                 </button>
 
-                {isOpen && (
-                  <div className="px-8 pb-7">
-                    <p className="text-[16px] leading-8 text-[#CFCFCF]">
-                      {faq.answer}
-                    </p>
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 sm:px-8 pb-5 sm:pb-7">
+                        <p className="text-[14px] sm:text-[16px] leading-7 sm:leading-8 text-[#CFCFCF]">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
